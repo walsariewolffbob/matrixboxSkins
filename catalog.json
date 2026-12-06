@@ -45,14 +45,15 @@
     {
       "id": "ubahn",
       "name": "BVG U-Bahn",
-      "version": "4.0",
+      "version": "4.0.1",
       "requires_departurebox": "1.1.2",
       "path": "ubahn",
       "protected": false,
       "files": [
         "manifest.json",
         "renderer.py",
-        "ubahn_font.json"
+        "ubahn_font.json",
+		"ubahn_compact_font.json"
       ]
     },
     {

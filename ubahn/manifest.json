@@ -4,7 +4,7 @@
     "ubahn_font.json",
     "ubahn_compact_font.json"
   ],
-  "version": "4.0",
+  "version": "4.0.1",
   "label": "BVG U-Bahn",
   "id": "ubahn",
   "name": "BVG U-Bahn",
