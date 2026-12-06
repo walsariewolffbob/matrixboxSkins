@@ -2,7 +2,6 @@
   "id": "sl_classic",
   "name": "SL Classic",
   "manifest_version": 1,
-  "version": "1.3",
   "requires_departurebox": "1.1.2",
   "optimized_display_sizes": [
     "128x32",
@@ -49,7 +48,7 @@
   },
   "show_in_view_menu": true,
   "label": "SL Classic",
-  "version": "1.2",
+  "version": "1.3.1",
   "files": [
     "renderer.py"
   ]
