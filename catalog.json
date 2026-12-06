@@ -28,18 +28,6 @@
       ]
     },
     {
-      "id": "sl_modern",
-      "name": "SL Modern",
-      "version": "1.1",
-      "requires_departurebox": "1.1",
-      "path": "sl_modern",
-      "protected": false,
-      "files": [
-        "manifest.json",
-        "renderer.py"
-      ]
-    },
-    {
       "id": "dsa",
       "name": "DSA (Westfrankenbahn)",
       "version": "1.1",
