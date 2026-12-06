@@ -6,14 +6,14 @@
   "optimized_display_sizes": [
     "128x32",
     "192x32",
-	"128x64"
+    "128x64"
   ],
   "departure_count": 3,
   "supports_tick": true,
   "supported_display_sizes": [
     "128x32",
     "192x32",
-	"128x64"
+    "128x64"
   ],
   "defaults": {
     "maxdest": 3,
@@ -54,5 +54,13 @@
   "version": "1.1",
   "files": [
     "renderer.py"
-  ]
+  ],
+  "departure_count_by_size": {
+    "128x64": 7
+  },
+  "defaults_by_size": {
+    "128x64": {
+      "maxdest": 7
+    }
+  }
 }

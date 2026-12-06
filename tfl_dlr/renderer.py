@@ -65,11 +65,14 @@ def _dlr_clock_string():
 def _dlr_scroll_delay_seconds():
     return functions._scroll_delay_seconds()
 
+def _bottom_y():
+    return max(16, int(functions.varinit.if_tall) - 16)
+
 def _reset_message_cycle():
     functions.varinit.dlr_message_state = {'phase': 'normal', 'normal_since': time.monotonic(), 'last_step': 0, 'message': '', 'message_width': 0}
     try:
         functions.varinit.tg2.x = 0
-        functions.varinit.tg2.y = 16
+        functions.varinit.tg2.y = _bottom_y()
     except:
         pass
 
@@ -114,8 +117,8 @@ def _animation_tick():
                 functions.refresh(1)
         except:
             pass
-        if functions.varinit.tg2.y >= 32:
-            functions.varinit.tg2.y = 16
+        if functions.varinit.tg2.y >= _bottom_y() + 16:
+            functions.varinit.tg2.y = _bottom_y()
             functions.varinit.tg2.x = functions.varinit.if_long
             functions.cls(functions.bottom)
             state['message_width'] = functions.renderstring(state.get('message', ''), large=True, _cls=functions.bottom)
@@ -132,7 +135,7 @@ def _animation_tick():
             pass
         if functions.varinit.tg2.x < -int(state.get('message_width', 0)):
             functions.varinit.tg2.x = 0
-            functions.varinit.tg2.y = 16
+            functions.varinit.tg2.y = _bottom_y()
             state['phase'] = 'normal'
             state['normal_since'] = now
             state['message'] = ''
@@ -149,11 +152,20 @@ def _draw_departures(_departure_data):
         _reset_message_cycle()
         _dlr_phase = 'normal'
     setattr(varinit, 'currentfont', 0)
-    functions.varinit.tg1.y, functions.varinit.tg2.y, functions.varinit.tg3.y = (0, 16, 32)
+    functions.varinit.tg1.y, functions.varinit.tg2.y, functions.varinit.tg3.y = (0, _bottom_y(), int(functions.varinit.if_tall))
     functions.varinit.tg1.x, functions.varinit.tg2.x, functions.varinit.tg3.x = (0, 0, 0)
     if functions.varinit.shared['loop_counter'] == -7:
         functions.reset()
-    functions.varinit.tg1.y, functions.varinit.tg2.y, functions.varinit.tg3.y = (0, 16, 32)
+    functions.varinit.tg1.y, functions.varinit.tg2.y, functions.varinit.tg3.y = (0, _bottom_y(), int(functions.varinit.if_tall))
+    _wide_height = _bottom_y() > 16
+    _row_capacity = 1 + _bottom_y() // 8
+    # End the stationary bitmap exactly where the animated strip begins.
+    # This avoids covering the strip with the opaque splash TileGrid.
+    _static_bmp = functions.topbottom if _wide_height else functions.top
+    _static_offs = _static_bmp.height - _bottom_y() if _wide_height else 0
+    if _wide_height:
+        functions.varinit.tg3.y = -_static_offs
+    functions.cls(functions.topbottom)
     trainlist = functions.reformat_data(_departure_data)
     if not isinstance(trainlist, list) or not trainlist:
         functions.cls(functions.top)
@@ -164,12 +176,12 @@ def _draw_departures(_departure_data):
             _no_more = functions.dicts.language[functions.varinit.settings['language']]['display']['no_more_departures']
         if _no_more and (_no_more in _msg or not _msg):
             setattr(varinit, 'currentfont', 0)
-            functions.renderstring(_no_more, 1, large=True, _cls=functions.top)
+            functions.renderstring(_no_more, 1, large=True, target_bmp=_static_bmp, target_offs=_static_offs + 2) if _wide_height else functions.renderstring(_no_more, 1, large=True, _cls=functions.top)
         elif _msg:
             setattr(varinit, 'currentfont', 0)
-            functions.renderstring(_msg, 1, large=True, _cls=functions.top)
+            functions.renderstring(_msg, 1, large=True, target_bmp=_static_bmp, target_offs=_static_offs + 2) if _wide_height else functions.renderstring(_msg, 1, large=True, _cls=functions.top)
         return time.monotonic()
-    _row_limit = min(3, max(1, int(functions.varinit.settings.get('maxdest', 3))))
+    _row_limit = min(_row_capacity, max(1, int(functions.varinit.settings.get('maxdest', 3))))
     rows = [row[:] for row in trainlist[:_row_limit] if isinstance(row, list) and len(row) >= 4]
     _visible_departures = [row for row in rows if len(row) > 4]
     _all_visible_are_night = bool(_visible_departures)
@@ -197,8 +209,9 @@ def _draw_departures(_departure_data):
             value += functions.varinit.settings['mins']
         if number != 1:
             value = _dlr_upper(value)
-        value_right = functions.varinit.if_long if number == 1 else _lower_value_right
-        if number != 1 and (not _show_dlr_clock):
+        _row_clock = bool(_show_dlr_clock and number > _row_capacity - 2)
+        value_right = _lower_value_right if _row_clock else functions.varinit.if_long
+        if number != 1 and (not _row_clock):
             value_right = max(0, value_right - 1)
         actual_value_width = _font_width(value, font_index)
         is_now = value.strip().lower() == functions._now_text().lower()
@@ -210,7 +223,7 @@ def _draw_departures(_departure_data):
                 functions.varinit.dlr_lower_value_slots = _slots
             _slot_key = str(number)
             _slot = _slots.get(_slot_key, {})
-            _clock_key = 1 if _show_dlr_clock else 0
+            _clock_key = 1 if _row_clock else 0
             if _slot.get('raw') != raw_dest or _slot.get('clock') != _clock_key:
                 _slot = {'raw': raw_dest, 'clock': _clock_key, 'width': actual_value_width}
             elif not is_now:
@@ -251,7 +264,7 @@ def _draw_departures(_departure_data):
                 functions.varinit.dlr_lower_abbrev_cache = _abbrs
             _abbr_key = str(number)
             _cached = _abbrs.get(_abbr_key, {})
-            _clock_key = 1 if _show_dlr_clock else 0
+            _clock_key = 1 if _row_clock else 0
             if _cached.get('raw') == raw_dest and _cached.get('clock') == _clock_key and _cached.get('abbr'):
                 dest = _cached['abbr']
             else:
@@ -269,12 +282,15 @@ def _draw_departures(_departure_data):
         functions.renderstring(prefix, 0, large=font_index == 0, smallfont=font_index != 0, target_bmp=bmp, target_offs=y, start_x=0, sys_msg=line_colour)
         functions.renderstring(dest, 0, large=font_index == 0, smallfont=font_index != 0, target_bmp=bmp, target_offs=y, start_x=prefix_width)
         functions.renderstring(value, 0, large=font_index == 0, smallfont=font_index != 0, target_bmp=bmp, target_offs=y, start_x=value_x, sys_msg=time_colour)
-    if len(rows) > 0:
-        _draw_row(rows[0], 1, functions.top, 2, 0)
-    if len(rows) > 1:
-        _draw_row(rows[1], 2, functions.bottom, 0, 1)
-    if len(rows) > 2:
-        _draw_row(rows[2], 3, functions.bottom, 8, 1)
+    for i, row in enumerate(rows):
+        if i == 0:
+            _draw_row(row, 1, _static_bmp, _static_offs + 2, 0)
+        else:
+            y = 16 + (i - 1) * 8
+            if y >= _bottom_y():
+                _draw_row(row, i + 1, functions.bottom, y - _bottom_y(), 1)
+            else:
+                _draw_row(row, i + 1, _static_bmp, _static_offs + y, 1)
     if _show_dlr_clock:
         functions.renderstring(_dlr_clock, 0, large=True, target_bmp=functions.bottom, target_offs=3, start_x=_dlr_clock_x, sys_msg=functions.varinit.settings.get('clock_row_color', 'white'))
     return time.monotonic()
@@ -350,6 +366,7 @@ def _exit():
         _reset_message_cycle()
         functions.varinit.tg2.x = 0
         functions.varinit.tg2.y = 16
+        functions.varinit.tg3.y = 32
     except Exception:
         pass
     _state['last_departures'] = None
