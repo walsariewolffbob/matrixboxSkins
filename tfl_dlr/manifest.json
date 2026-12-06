@@ -2,7 +2,8 @@
   "id": "tfl_dlr",
   "name": "TfL DLR",
   "manifest_version": 1,
-  "requires_departurebox": "1.1",
+  "version": "1.1.1",
+  "requires_departurebox": "1.1.2",
   "optimized_display_sizes": [
     "128x32",
     "192x32",
@@ -22,7 +23,8 @@
     "night_bus_highlight": 1,
     "list_line_display": 0,
     "clocktime": 2,
-    "dlr_scroll_delay": 15
+    "dlr_scroll_delay": 15,
+    "mins": " min"
   },
   "combined_defaults": {},
   "pre_prepare_nightcheck": true,
@@ -47,7 +49,8 @@
     "clock": true,
     "clock_extra": false,
     "line_minute_colour": true,
-    "line_display_default": 0
+    "line_display_default": 0,
+    "long_destinations": false
   },
   "show_in_view_menu": true,
   "label": "TfL DLR",

@@ -1,14 +1,15 @@
 {
   "files": [
     "renderer.py",
-    "ubahn_font.json"
+    "ubahn_font.json",
+    "ubahn_compact_font.json"
   ],
-  "version": "3.1",
+  "version": "4.0",
   "label": "BVG U-Bahn",
   "id": "ubahn",
   "name": "BVG U-Bahn",
   "manifest_version": 1,
-  "requires_departurebox": "1.1",
+  "requires_departurebox": "1.1.2",
   "supported_display_sizes": [
     "128x32",
     "192x32",
@@ -20,15 +21,16 @@
     "192x32",
     "128x64"
   ],
-  "departure_count": 2,
+  "departure_count": 3,
   "departure_count_by_size": {
     "128x64": 4
   },
   "supports_tick": true,
   "show_in_view_menu": true,
   "defaults": {
-    "maxdest": 2,
-    "clocktime": 2
+    "maxdest": 3,
+    "clocktime": 2,
+    "mins": "'"
   },
   "capabilities": {
     "departure_details": true
@@ -38,7 +40,10 @@
     "clock": false,
     "line_minute_colour": false,
     "scroll_text": false,
-    "ubahn_countdown_style": true
+    "long_destinations": false,
+    "ubahn_countdown_style": true,
+    "ubahn_layout": true,
+    "ubahn_now_behaviour": true
   },
   "defaults_by_size": {
     "128x64": {

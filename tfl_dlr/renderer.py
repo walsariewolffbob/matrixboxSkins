@@ -205,8 +205,7 @@ def _draw_departures(_departure_data):
         raw_dest = str(row[2]).split('(')[0].split(' via')[0].strip()
         dest = raw_dest
         value = str(row[3])
-        if int(functions.varinit.settings.get('clocktime', 0)) != 1 and value.strip().isdigit():
-            value += functions.varinit.settings['mins']
+        value = functions.format_departure_value(value)
         if number != 1:
             value = _dlr_upper(value)
         _row_clock = bool(_show_dlr_clock and number > _row_capacity - 2)

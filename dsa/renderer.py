@@ -75,8 +75,7 @@ def _now_text():
 
 
 def _departure_time(value):
-    value = str(value or '').strip()
-    return value + "'" if value.isdigit() else value
+    return functions.format_departure_value(str(value or '').strip())
 
 
 def _abbreviate_destination(value, max_width, font_index):
@@ -102,7 +101,7 @@ def _draw_clipped_destination(value, x, y, font_index, limit, key):
     box_w = max(0, limit-x)
     if not box_w:
         return
-    if not int(varinit.settings.get("dest_scroll", 0)):
+    if not functions.destination_scroll_enabled():
         _state["scroll"].pop(key, None)
         value = _abbreviate_destination(value, box_w, font_index)
         _draw(_fit(value, font_index, box_w), x, y, font_index, x, limit)
@@ -254,7 +253,7 @@ def animate_tick():
     now = time.monotonic()
     if now >= _last_render + float(functions.updatedelay):
         return "rebuild"
-    active = (bool(int(varinit.settings.get("dest_scroll", 0))) and bool(_state['scroll_widths'])) or bool(_state['status'])
+    active = (bool(functions.destination_scroll_enabled()) and bool(_state['scroll_widths'])) or bool(_state['status'])
     if not active:
         return False
     if now - _state['last_scroll_tick'] < 0.12:

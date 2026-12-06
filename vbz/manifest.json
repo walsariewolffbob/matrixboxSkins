@@ -3,12 +3,12 @@
     "renderer.py",
     "vbz_font.json"
   ],
-  "version": "1.1",
+  "version": "1.1.1",
   "label": "VBZ (Z\u00fcrich)",
   "id": "vbz",
   "name": "VBZ (Z\u00fcrich)",
   "manifest_version": 1,
-  "requires_departurebox": "1.1",
+  "requires_departurebox": "1.1.2",
   "supported_display_sizes": [
     "128x32",
     "192x32",
@@ -28,7 +28,8 @@
   "show_in_view_menu": true,
   "defaults": {
     "maxdest": 2,
-    "clocktime": 2
+    "clocktime": 2,
+    "mins": "'"
   },
   "capabilities": {
     "departure_details": true,
@@ -39,7 +40,8 @@
     "clock": false,
     "line_minute_colour": false,
     "scroll_text": false,
-    "vbz_color": true
+    "vbz_color": true,
+    "long_destinations": false
   },
   "defaults_by_size": {
     "128x64": {

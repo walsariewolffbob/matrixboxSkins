@@ -5,12 +5,12 @@
     "font_large.json",
     "font_small.json"
   ],
-  "version": "1.1",
+  "version": "1.1.1",
   "label": "DSA (Westfrankenbahn)",
   "id": "dsa",
   "name": "DSA (Westfrankenbahn)",
   "manifest_version": 1,
-  "requires_departurebox": "1.1",
+  "requires_departurebox": "1.1.2",
   "supported_display_sizes": [
     "128x32",
     "192x32",
@@ -30,7 +30,8 @@
   "show_in_view_menu": true,
   "defaults": {
     "maxdest": 2,
-    "clocktime": 1
+    "clocktime": 1,
+    "mins": "'"
   },
   "capabilities": {
     "departure_details": true
@@ -40,7 +41,8 @@
     "clock": false,
     "line_minute_colour": false,
     "scroll_text": false,
-    "dsa_layout": true
+    "dsa_layout": true,
+    "long_destinations": true
   },
   "defaults_by_size": {
     "128x64": {

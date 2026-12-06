@@ -6,8 +6,8 @@
     {
       "id": "sl_classic",
       "name": "SL Classic",
-      "version": "1.2",
-      "requires_departurebox": "1.1",
+      "version": "1.3",
+      "requires_departurebox": "1.1.2",
       "path": "sl_classic",
       "protected": true,
       "files": [
@@ -18,8 +18,8 @@
     {
       "id": "tfl_dlr",
       "name": "TfL DLR",
-      "version": "1.1",
-      "requires_departurebox": "1.1",
+      "version": "1.1.1",
+      "requires_departurebox": "1.1.2",
       "path": "tfl_dlr",
       "protected": false,
       "files": [
@@ -30,8 +30,8 @@
     {
       "id": "dsa",
       "name": "DSA (Westfrankenbahn)",
-      "version": "1.1",
-      "requires_departurebox": "1.1",
+      "version": "1.1.1",
+      "requires_departurebox": "1.1.2",
       "path": "dsa",
       "protected": false,
       "files": [
@@ -45,8 +45,8 @@
     {
       "id": "ubahn",
       "name": "BVG U-Bahn",
-      "version": "3.1",
-      "requires_departurebox": "1.1",
+      "version": "4.0",
+      "requires_departurebox": "1.1.2",
       "path": "ubahn",
       "protected": false,
       "files": [
@@ -59,7 +59,7 @@
       "id": "vbz",
       "name": "VBZ (Zürich)",
       "version": "1.1",
-      "requires_departurebox": "1.1",
+      "requires_departurebox": "1.1.2",
       "path": "vbz",
       "protected": false,
       "files": [

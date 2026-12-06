@@ -315,9 +315,9 @@ def _draw_row(i, row, y):
     # text must start past the badge's real right edge (its own x offset + width), not just past the text.
     dest_x = _BADGE_X + _BADGE_W + _DEST_GAP
 
-    tail = (mins + "'") if mins.isdigit() else mins
+    tail = functions.format_departure_value(mins)
     # only append genuine realtime delays ("+2", "-1"); ignore "+0"/null/"X" (no data)
-    if raw_delay and _width(tail + raw_delay, 0) <= varinit.if_long - dest_x - 8:
+    if tail and raw_delay and _width(tail + raw_delay, 0) <= varinit.if_long - dest_x - 8:
         tail += raw_delay
     tail_w = _width(tail, 0)
     tail_x = max(0, varinit.if_long - tail_w - 1)
