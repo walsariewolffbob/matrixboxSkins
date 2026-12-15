@@ -186,11 +186,11 @@ def _draw_row(row, spec, dest_x):
 # --- contract ---------------------------------------------------------------
 def render():
     global _last_render, _blink_visible, _blink_changed
-    _blink_destinations.clear()
-    _blink_visible = True
     varinit.tg1.y = varinit.tg2.y = varinit.if_tall
     varinit.tg3.x = varinit.tg3.y = 0
     rows = get_departure(num="1")
+    _blink_destinations.clear()
+    _blink_visible = True
     cls(varinit.topbottom)
     status = _status_text(rows)
     functions._update_nightcount(status if status is not None else "departures")
@@ -220,6 +220,11 @@ def animate_tick():
     now = time.monotonic()
     if now >= _last_render + float(functions.updatedelay):
         return "rebuild"
+    return _animation_only(now)
+
+
+def _animation_only(now):
+    global _blink_visible, _blink_changed
     if _blink_destinations and now - _blink_changed >= _BLINK_INTERVAL:
         steps = int((now - _blink_changed) / _BLINK_INTERVAL)
         _blink_changed += steps * _BLINK_INTERVAL
@@ -268,3 +273,8 @@ def _status_text(rows):
 
 def on_exit():
     _blink_destinations.clear()
+
+
+def fetch_idle():
+    if _last_render and _animation_only(time.monotonic()) == 'refresh':
+        functions.refresh(1)
