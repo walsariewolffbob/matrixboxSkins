@@ -2,7 +2,7 @@
   "id": "tfl_dlr",
   "name": "TfL DLR",
   "manifest_version": 1,
-  "requires_departurebox": "1.1.2",
+  "requires_departurebox": "1.3",
   "optimized_display_sizes": [
     "128x32",
     "192x32",

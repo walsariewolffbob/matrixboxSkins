@@ -8,7 +8,7 @@
   "id": "vbz",
   "name": "VBZ (Z\u00fcrich)",
   "manifest_version": 1,
-  "requires_departurebox": "1.2.0.6",
+  "requires_departurebox": "1.3",
   "supported_display_sizes": [
     "128x32",
     "192x32",

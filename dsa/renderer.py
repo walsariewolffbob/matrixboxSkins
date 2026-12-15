@@ -6,18 +6,21 @@ import varinit
 import functions
 from functions import cls, get_departure
 
+
 _LOCAL_FONTS = []
 for filename in ('custom_font.json', 'font_large.json', 'font_small.json'):
-    with open('skins/dsa/' + filename, 'rb') as source:
-        _LOCAL_FONTS.append(json.loads(source.read().decode('utf-8')))
+    with open('skins/dsa/' + filename) as source:
+        _LOCAL_FONTS.append(json.load(source))
 _LINE_FONT, _LARGE_FONT, _SMALL_FONT = 0, 1, 2
 _last_render = 0
 _state = {'status': '', 'offset': 0, 'last_tick': 0.0, 'active': False,
           'rows': [], 'scroll': {}, 'scroll_widths': {}, 'last_scroll_tick': 0.0,
           'last_rows_key': None}
 
+
 def _font(index):
     return _LOCAL_FONTS[index]
+
 
 def _width(value, index):
     f = _font(index)
@@ -32,6 +35,7 @@ def _width(value, index):
             pass
     return result
 
+
 def _fit(value, font_index, max_width):
     value = str(value or '')
     if max_width <= 0:
@@ -43,6 +47,7 @@ def _fit(value, font_index, max_width):
     while value and _width(value + suffix, font_index) > max_width:
         value = value[:-1]
     return value + suffix if value else ''
+
 
 def _draw(value, x, y, font_index, left=0, right=None):
     f = _font(font_index)
@@ -58,6 +63,7 @@ def _draw(value, x, y, font_index, left=0, right=None):
         x += g[0]
     return x
 
+
 def _now_text():
     # Use the same host clock as the departure parser, without any extra request.
     try:
@@ -67,8 +73,10 @@ def _now_text():
         host = str(getattr(varinit, '_currenttime', '') or '')
         return host[:5] if len(host) >= 5 and host[2] == ':' else '--:--'
 
+
 def _departure_time(value):
     return functions.format_departure_value(str(value or '').strip())
+
 
 def _abbreviate_destination(value, max_width, font_index):
     value = str(value).strip()
@@ -79,6 +87,7 @@ def _abbreviate_destination(value, max_width, font_index):
     for long_name, short_name in functions.dicts.replace_list_destinations:
         value = value.replace(long_name, short_name)
     return value
+
 
 def _draw_clipped_destination(value, x, y, font_index, limit, key):
     box_w = max(0, limit-x)
@@ -100,14 +109,17 @@ def _draw_clipped_destination(value, x, y, font_index, limit, key):
         offset = 0
     _draw(value, x-offset, y, font_index, x, limit)
 
+
 def _status(message):
     _state['status'] = str(message or '')
     _state['offset'] = 0
     _state['active'] = bool(message)
     _state['last_tick'] = time.monotonic()
 
+
 def _clock_y():
     return varinit.if_tall - 8
+
 
 def _draw_footer():
     y = _clock_y()
@@ -126,6 +138,7 @@ def _draw_footer():
         _draw(_fit(message, _SMALL_FONT, available), 0, y, _SMALL_FONT)
     _draw(clock, x, y, _SMALL_FONT)
 
+
 def _optional_meta(row):
     """Only read explicitly named optional data; never confuse direction with platform."""
     meta = row[-1] if len(row) > 5 and isinstance(row[-1], dict) else {}
@@ -140,6 +153,7 @@ def _optional_meta(row):
         except (TypeError, ValueError):
             delay_text = ''
     return platform, delay_text
+
 
 def _draw_row(row, index, pitch):
     y = index * pitch
@@ -162,7 +176,7 @@ def _draw_row(row, index, pitch):
     right_w = _width(platform, _LARGE_FONT)
     right_x = max(0, varinit.if_long - right_w)
     if delay and time_w + 1 + _width(delay, _SMALL_FONT) + 10 >= right_x:
-        delay = ''
+        delay = '' 
     if layout == 1:
         # Never shorten HH:MM. Reserve the full measured width, then keep
         # separate destination/line columns to its right.
@@ -187,6 +201,7 @@ def _draw_row(row, index, pitch):
     if platform and right_w <= varinit.if_long:
         _draw(platform, right_x, y, _LARGE_FONT)
 
+
 def _draw_frame():
     varinit.tg1.y = varinit.if_tall
     varinit.tg2.y = varinit.if_tall
@@ -200,6 +215,7 @@ def _draw_frame():
         if isinstance(row, (list, tuple)) and len(row) >= 4 and str(row[0]) != '1':
             _draw_row(row, index, pitch)
     _draw_footer()
+
 
 def render():
     global _last_render
@@ -224,13 +240,11 @@ def render():
     _draw_frame()
     _last_render = time.monotonic()
 
+
 def animate_tick():
     now = time.monotonic()
     if now >= _last_render + float(functions.updatedelay):
         return "rebuild"
-    return _animation_only(now)
-
-def _animation_only(now):
     active = (bool(functions.destination_scroll_enabled()) and bool(_state['scroll_widths'])) or bool(_state['status'])
     if not active:
         return False
@@ -246,21 +260,21 @@ def _animation_only(now):
     _draw_frame()  # cached rows: never triggers another API request
     return "refresh"
 
+
 def message_active():
     return bool(_state['status']) or bool(_state['scroll_widths'])
+
 
 def refresh_settings():
     pass
 
+
 def on_enter():
     pass
+
 
 def on_exit():
     _status('')
     _state['rows'] = []
     _state['scroll'] = {}
     _state['scroll_widths'] = {}
-
-def fetch_idle():
-    if _last_render and _animation_only(time.monotonic()) == 'refresh':
-        functions.refresh(1)
