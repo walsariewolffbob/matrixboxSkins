@@ -79,12 +79,20 @@ def _departure_time(value):
 
 
 def _abbreviate_destination(value, max_width, font_index):
-    value = str(value).strip()
-    for pair in varinit.settings.get('dest_abbrev', []):
-        if isinstance(pair, (list, tuple)) and len(pair) == 2 and pair[0]:
-            value = value.replace(pair[0], pair[1])
-    value = functions.dicts.station_names_dict.get(value, value)
+    value = str(value)
+    if _width(value, font_index) <= max_width:
+        return value
+    original = value
+    for pairs in (varinit.settings.get('dest_abbrev', []),):
+        for pair in pairs:
+            if isinstance(pair, (list, tuple)) and len(pair) == 2 and pair[0]:
+                value = value.replace(pair[0], pair[1])
+                if _width(value, font_index) <= max_width:
+                    return value
+    value = functions.dicts.station_names_dict.get(value, functions.dicts.station_names_dict.get(original, value))
     for long_name, short_name in functions.dicts.replace_list_destinations:
+        if _width(value, font_index) <= max_width:
+            break
         value = value.replace(long_name, short_name)
     return value
 
