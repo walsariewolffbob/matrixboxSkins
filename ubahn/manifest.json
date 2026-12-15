@@ -4,12 +4,12 @@
     "ubahn_font.json",
     "ubahn_compact_font.json"
   ],
-  "version": "4.0.1",
+  "version": "3.4",
   "label": "BVG U-Bahn",
   "id": "ubahn",
   "name": "BVG U-Bahn",
   "manifest_version": 1,
-  "requires_departurebox": "1.3",
+  "requires_departurebox": "1.3.2",
   "supported_display_sizes": [
     "128x32",
     "192x32",
